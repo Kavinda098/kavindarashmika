@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kavinda | portfolio</title>
+    <meta name="description"
+        content="Undergraduate Software Engineer passionate about building modern web & mobile applications." />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#2563eb',
+                        'primary-dark': '#1d4ed8',
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        /* CONTACT SECTION */
+        .contact-section {
+            background: #ffffff;
+            color: #111827;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-section p {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        /* SOCIAL LINKS */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-links a {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1f2933;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #515152;
+            color: #ffffff;
+            transform: translateY(-6px);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        img {
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .glass-nav {
+            background: rgba(249, 250, 251, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(209, 213, 219, 0.6);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            border-radius: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .glass-nav {
+                border-radius: 1rem;
+                width: 96%;
+            }
+        }
+
+        .profile-image-container {
+            max-width: 420px;
+            width: 100%;
+            max-height: 80vh;
+            margin: 0 auto;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 640px) {
+            .profile-image {
+                max-height: 460px;
+            }
+        }
+
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-stagger:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-stagger:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-stagger:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        @media (max-width: 767px) {
+            .career-item {
+                flex-direction: column !important;
+                text-align: center;
+            }
+
+            .career-item .year-circle {
+                margin-bottom: 1rem;
+            }
+
+            .career-item .content-box {
+                text-align: center;
+            }
+        }
+
+        .card {
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav
+        class="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 glass-nav w-[92%] sm:w-[90%] max-w-5xl mx-auto px-5 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+        <a href="#" class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900">Kavinda</a>
+        <!-- Desktop menu -->
+        <div class="hidden md:flex items-center gap-8 lg:gap-10">
+            <a href="#about" class="hover:text-black transition-colors">About</a>
+            <a href="#skills" class="hover:text-black transition-colors">Skills</a>
+            <a href="#portfolio" class="hover:text-black transition-colors">Portfolio</a>
+            <a href="#career" class="hover:text-black transition-colors">Career</a>
+            <a href="#contact"
+                class="px-5 py-2.5 lg:px-6 lg:py-3 bg-black text-white rounded-full font-medium hover:bg-black-100 transition-colors duration-300 shadow-sm">
+                Contact
+            </a>
+        </div>
+        <!-- Mobile Hamburger -->
+        <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none text-gray-700" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-gray-50/98 backdrop-blur-md z-[9999] flex flex-col items-center justify-center gap-10 transform translate-x-full md:hidden">
+        <button id="close-menu"
+            class="absolute top-6 right-6 text-4xl text-gray-500 hover:text-gray-800 focus:outline-none"
+            aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#hero" class="text-3xl font-medium hover:text-primary transition-colors" data-menu-close>Home</a>
+        <a href="#about" class="text-3xl font-medium hover:text-primary transition-colors" data-menu-close>About</a>
+        <a href="#skills" class="text-3xl font-medium hover:text-primary transition-colors" data-menu-close>Skills</a>
+        <a href="#portfolio" class="text-3xl font-medium hover:text-primary transition-colors"
+            data-menu-close>Portfolio</a>
+        <a href="#career" class="text-3xl font-medium hover:text-primary transition-colors" data-menu-close>Career</a>
+        <a href="#contact" class="text-3xl font-medium hover:text-primary transition-colors" data-menu-close>Contact</a>
+    </div>
+
+    <!-- Hero -->
+    <section id="hero" class="min-h-screen flex items-center relative pt-32 sm:pt-36 md:pt-40 pb-12 sm:pb-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+            <div class="space-y-6 md:space-y-8 order-2 md:order-1 animate-fade-up">
+                <p class="text-lg md:text-xl text-gray-600">Hi, I am</p>
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight text-gray-900">
+                    Kavinda Rashmika
+                </h1>
+                <p class="text-xl sm:text-2xl md:text-3xl text-gray-700 font-light">
+                    Undergraduate Software Engineer
+                </p>
+                <div class="flex flex-wrap gap-5 sm:gap-6 pt-4 md:pt-6">
+                    <a href="https://github.com/Kavinda098?tab=overview&from=2026-01-01&to=2026-01-20" target="_blank"
+                        class="text-xl md:text-2xl text-gray-600 hover:text-gray-800 transition"><i
+                            class="fab fa-github"></i></a>
+                    <a href="https://www.facebook.com/share/1D8oMZLRKR/" target="_blank"
+                        class="text-xl md:text-2xl text-gray-600 hover:text-gray-800 transition"><i
+                            class="fab fa-facebook"></i></a>
+                    <a href="https://www.linkedin.com/in/kavinda-rashmika-051780283/" target="_blank"
+                        class="text-xl md:text-2xl text-gray-600 hover:text-gray-800 transition"><i
+                            class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="relative order-1 md:order-2 animate-fade-in">
+                <div class="profile-image-container">
+                    <img src="resourses/profile_img.jpg" alt="Kavinda Rashmika" class="profile-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 sm:py-24 md:py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6">
+            <h2
+                class="text-4xl sm:text-5xl md:text-7xl font-bold mb-10 md:mb-16 animate-fade-up text-center sm:text-left text-gray-900">
+                About Me</h2>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 text-base sm:text-lg leading-relaxed text-gray-700">
+                <p>I am Kavinda Rashmika, a passionate software engineer with a strong interest in web,Mobile
+                    Application and enterprise application development. I enjoy learning new technologies and improving
+                    my skills in Java, Kotlin, react Native ,Android and web technology. I am dedicated to
+                    self-improvement and thrive on solving challenging problems.</p>
+                <p>I have experience working with Java, HTML, CSS, JavaScript,PHP and react native. I’m particularly
+                    interested in building efficient and scalable applications, as well as exploring emerging
+                    technologies like AI and blockchain. Outside of coding, I enjoy developing projects that combine
+                    technology with practical business solutions, such as e-commerce platforms and enterprise systems.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 sm:py-24 md:py-32 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6">
+            <h2
+                class="text-4xl sm:text-5xl md:text-7xl font-bold mb-10 md:mb-16 animate-fade-up text-center sm:text-left text-gray-900">
+                Skills</h2>
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="p-6 sm:p-8 bg-white rounded-xl border border-gray-200 shadow-sm card reveal reveal-stagger">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-gray-900">Core</h3>
+                    <ul class="space-y-4 text-gray-700 text-base">
+                        <li class="flex items-center gap-3 flex-wrap">
+                            <i class="fa-brands fa-html5 text-orange-600 text-2xl"></i><span>HTML5</span>
+                            <i class="fa-brands fa-css3-alt text-blue-600 text-2xl"></i><span>CSS3</span>
+                            <i class="fa-brands fa-js text-amber-500 text-2xl"></i><span>JavaScript (ES6+)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-java text-red-600 text-2xl"></i><span>Java</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-react text-cyan-600 text-2xl"></i><span>React Native</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-wind text-sky-600 text-2xl"></i><span>Tailwind CSS</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="p-6 sm:p-8 bg-white rounded-xl border border-gray-200 shadow-sm card reveal reveal-stagger">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-gray-900">Tools</h3>
+                    <ul class="space-y-4 text-gray-700 text-base">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-code text-blue-600 text-xl"></i><span>VS Code</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fab fa-git-alt text-orange-600 text-xl"></i><span>Git & GitHub</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fab fa-android text-green-600 text-xl"></i><span>Android Studio</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-code text-indigo-600 text-xl"></i><span>IntelliJ IDEA</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="p-6 sm:p-8 bg-white rounded-xl border border-gray-200 shadow-sm card reveal reveal-stagger">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-gray-900">Soft Skills</h3>
+                    <ul class="space-y-4 text-gray-700 text-base">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-lightbulb text-yellow-500 text-xl"></i><span>Creativity</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-comments text-blue-600 text-xl"></i><span>Communication</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-handshake text-green-600 text-xl"></i><span>Teamwork</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-tachometer-alt text-rose-500 text-xl"></i><span>Adaptability</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-brain text-purple-600 text-xl"></i><span>Problem Solving</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-20 sm:py-24 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6">
+            <h2
+                class="text-4xl sm:text-5xl md:text-7xl font-bold mb-10 md:mb-16 animate-fade-up text-center text-gray-900">
+                Portfolio
+            </h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm card reveal">
+
+                    <!-- IMAGE SLIDER -->
+                    <div class="relative h-44 sm:h-48 overflow-hidden">
+                        <div class="absolute inset-0 flex transition-transform duration-700 ease-in-out project-slider">
+                            <img src="resourses\shopLink1.png" class="w-full h-full object-cover flex-shrink-0"
+                                alt="Shop Link Home">
+                            <img src="resourses\shoplink2.png" class="w-full h-full object-cover flex-shrink-0"
+                                alt="Shop Link Products">
+                            <img src="resourses\shoplink3.png" class="w-full h-full object-cover flex-shrink-0"
+                                alt="Shop Link Filters">
+                        </div>
+
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+
+                        <!-- Slider Dots -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                            <span class="dot w-2.5 h-2.5 rounded-full bg-white/90"></span>
+                            <span class="dot w-2.5 h-2.5 rounded-full bg-white/40"></span>
+                            <span class="dot w-2.5 h-2.5 rounded-full bg-white/40"></span>
+                        </div>
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 text-gray-900">
+                            Shop Link – E-Commerce Platform
+                        </h3>
+
+                        <p class="text-sm sm:text-base text-gray-600 mb-4">
+                            Advanced filtering, search system, modern responsive UI.
+                            & Chart.js
+                        </p>
+
+                        <div class="flex gap-2 sm:gap-3 flex-wrap">
+                            <span
+                                class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">CSS</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">Java
+                                Web</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">MYSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm card reveal">
+
+                    <!-- IMAGE SLIDER -->
+                    <div class="relative h-44 sm:h-48 overflow-hidden">
+                        <div class="absolute inset-0 flex transition-transform duration-700 ease-in-out project-slider2">
+                            <img src="resourses\vibeapp1.png" class="w-full h-full object-cover flex-shrink-0"
+                                alt="Shop Link Home">
+                            <img src="resourses\vibeapp2.png" class="w-full h-full object-cover flex-shrink-0"
+                                alt="Shop Link Products">
+                            <img src="resourses\vibeapp3.png" class="w-full h-full object-cover flex-shrink-0"
+                                alt="Shop Link Filters">
+                        </div>
+
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+
+                        <!-- Slider Dots -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                            <span class="dot2 w-2.5 h-2.5 rounded-full bg-white/90"></span>
+                            <span class="dot2 w-2.5 h-2.5 rounded-full bg-white/40"></span>
+                            <span class="dot2 w-2.5 h-2.5 rounded-full bg-white/40"></span>
+                        </div>
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 text-gray-900">
+                            Vibe Chat App
+                        </h3>
+
+                        <p class="text-sm sm:text-base text-gray-600 mb-4">
+                            A scalable real-time chat application featuring instant messaging, responsive design, and a
+                            user-friendly interface optimized for performance.
+                        </p>
+
+                        <div class="flex gap-2 sm:gap-3 flex-wrap">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">React
+                                Native</span>
+                            <span
+                                class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">MySQL</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">Java
+                                Backend </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm card reveal">
+                    <div
+                        class="h-44 sm:h-48 bg-gradient-to-br from-rose-50 to-pink-50 flex items-center justify-center">
+                        <span class="text-3xl sm:text-4xl font-bold text-rose-700/70">Ongoing</span>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 text-gray-900">M-Commerce Application</h3>
+                        <p class="text-sm sm:text-base text-gray-600 mb-4"></p>
+                        <div class="flex gap-2 sm:gap-3 flex-wrap">
+                            <span
+                                class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">Java</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">Android</span>
+                                                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Path -->
+    <section id="career" class="py-20 sm:py-24 md:py-32 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6">
+            <h2
+                class="text-4xl sm:text-5xl md:text-7xl font-bold mb-10 md:mb-16 text-center animate-fade-up text-gray-900">
+                Career
+                Path</h2>
+            <div class="relative max-w-4xl mx-auto">
+                <div
+                    class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gray-200 rounded-full hidden md:block">
+                </div>
+                <div class="space-y-12 md:space-y-16">
+                    <div class="flex flex-col md:flex-row items-center md:gap-12 reveal career-item">
+                        <div class="md:w-1/2 text-right md:pr-12 order-2 md:order-1">
+                            <div
+                                class="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-sm content-box card">
+                                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-900">2023</h3>
+                                <ul class="space-y-2 text-gray-700 text-sm sm:text-base">
+                                    <li>• HTML5, CSS3, JavaScript</li>
+                                    <li>• PHP basics</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-indigo-600 flex items-center justify-center text-xl sm:text-2xl font-bold text-white z-10 order-1 md:order-2 shrink-0 year-circle">
+                            23
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row-reverse items-center md:gap-12 reveal career-item">
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div
+                                class="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-sm content-box card">
+                                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-900">2024</h3>
+                                <ul class="space-y-2 text-gray-700 text-sm sm:text-base">
+                                    <li>• Java</li>
+                                    <li>• Java SE</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-purple-600 flex items-center justify-center text-xl sm:text-2xl font-bold text-white z-10 order-1 md:order-1 shrink-0 year-circle">
+                            24
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center md:gap-12 reveal career-item">
+                        <div class="md:w-1/2 text-right md:pr-12 order-2 md:order-1">
+                            <div
+                                class="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-sm content-box card">
+                                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-900">2025</h3>
+                                <ul class="space-y-2 text-gray-700 text-sm sm:text-base">
+                                    <li>• Java EE</li>
+                                    <li>• React Native</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-teal-600 flex items-center justify-center text-xl sm:text-2xl font-bold text-white z-10 order-1 md:order-2 shrink-0 year-circle">
+                            25
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row-reverse items-center md:gap-12 reveal career-item">
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-2">
+                            <div
+                                class="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-sm content-box card">
+                                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-900">2026</h3>
+                                <ul class="space-y-2 text-gray-700 text-sm sm:text-base">
+                                    <li>• Android (Java + Kotlin)-Currently learning</li>
+                                    <li> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-600 flex items-center justify-center text-xl sm:text-2xl font-bold text-white z-10 order-1 md:order-1 shrink-0 year-circle">
+                            26
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <h2>Contact Me</h2>
+        <p>Let’s connect! You can find me on these platforms.</p>
+
+        <div class="social-links">
+            <a href="https://github.com/Kavinda098?tab=overview&from=2026-01-01&to=2026-01-20" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/kavinda-rashmika-051780283/" target="_blank">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1D8oMZLRKR/" target="_blank">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://www.instagram.com/kavinda_137/" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Kavinda. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        // Mobile menu controls
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function openMobileMenu() {
+            mobileMenu.classList.remove('translate-x-full');
+            mobileMenu.classList.add('translate-x-0');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('translate-x-0');
+            mobileMenu.classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+        }
+        if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+        document.querySelectorAll('[data-menu-close]').forEach(link => {
+            link.addEventListener('click', () => {
+                setTimeout(closeMobileMenu, 150);
+            });
+        });
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    closeMobileMenu();
+                }
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileMenu.classList.contains('translate-x-full')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+
+      // Slider 1
+const slider = document.querySelector('.project-slider');
+const dots = document.querySelectorAll('.dot');
+let index = 0;
+
+function updateSlider() {
+    slider.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-white/90', i === index);
+        dot.classList.toggle('bg-white/40', i !== index);
+    });
+}
+
+setInterval(() => {
+    index = (index + 1) % dots.length; // better: use dots.length instead of hard-coded 3
+    updateSlider();
+}, 3500);
+
+
+// Slider 2
+const slider2 = document.querySelector('.project-slider2');
+const dots2 = document.querySelectorAll('.dot2');
+let index2 = 0;
+
+function updateSlider2() {
+    slider2.style.transform = `translateX(-${index2 * 100}%)`;
+    dots2.forEach((dot, i) => {
+        dot.classList.toggle('bg-white/90', i === index2);
+        dot.classList.toggle('bg-white/40', i !== index2);
+    });
+}
+
+setInterval(() => {
+    index2 = (index2 + 1) % dots2.length; // ✅ use index2
+    updateSlider2();
+}, 3500);
+
+    </script>
+</body>
+
+</html>

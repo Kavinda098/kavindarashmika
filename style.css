@@ -1,0 +1,41 @@
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.glass-nav {
+  backdrop-filter: blur(20px);
+  background: rgba(15, 15, 15, 0.55);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-image {
+  width: 100%;
+  max-height: 620px;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
+
+.card {
+  padding: 2rem;
+  background: rgba(17, 17, 17, 0.6);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card h3 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
